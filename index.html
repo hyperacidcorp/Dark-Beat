@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131a2a">
+<title>Nube Granular</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NUBE<span>granular</span></h1>
+  <div class="bar">
+    <select id="preset" aria-label="Preset"></select>
+    <button id="save">Guardar</button>
+    <button id="expPreset">Exportar</button>
+    <label class="btn">Importar<input id="impPreset" type="file" accept=".json" hidden></label>
+  </div>
+  <div class="bar">
+    <button id="ble">Bluetooth MIDI</button>
+    <button id="usb">MIDI sistema/USB</button>
+    <button id="panic">Silenciar</button>
+    <output id="midiState">Sin MIDI</output>
+  </div>
+</header>
+<p id="status" role="status">Toca una tecla para activar el audio. Hay un sonido de ejemplo cargado.</p>
+<main>
+  <section id="oscA" class="panel osc"></section>
+  <section id="center">
+    <div class="panel wave">
+      <canvas id="wave" aria-label="Forma de onda: arrastra para mover la posición"></canvas>
+      <div class="bar">
+        <div class="seg"><button data-slot="0" class="on">Fuente A</button><button data-slot="1">Fuente B</button></div>
+        <label class="btn">Abrir audio<input id="file" type="file" accept="audio/*,video/*,.aif,.aiff,.flac,.opus,.wav,.mp3,.m4a,.ogg" hidden></label>
+        <span id="name"></span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Grabador</h2>
+      <div class="bar">
+        <button id="rec" class="rec">● Grabar micrófono</button>
+        <button id="resample" class="rec">● Grabar sintetizador</button>
+        <label>Calidad <select id="bits"><option value="16">16 bits</option><option value="24" selected>24 bits</option></select></label>
+        <span id="time">0:00</span><meter id="meter" min="0" max="1" high="0.9"></meter>
+      </div>
+      <ul id="takes"></ul>
+    </div>
+    <div class="panel">
+      <nav class="tabs" id="tabs"></nav>
+      <div id="pages"></div>
+    </div>
+  </section>
+  <section id="oscB" class="panel osc"></section>
+</main>
+<footer>
+  <div class="bar"><button id="octDown">Octava −</button><button id="octUp">Octava +</button><button id="hold">Mantener</button><span id="octave"></span></div>
+  <div id="keys"></div>
+</footer>
+<script src="audiofiles.js"></script>
+<script src="midi.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
